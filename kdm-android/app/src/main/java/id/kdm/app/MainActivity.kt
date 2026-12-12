@@ -43,7 +43,7 @@ private fun Home(engine: Engine) {
     var url by rememberSaveable { mutableStateOf("") }
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("KDM", style = MaterialTheme.typography.headlineLarge)
+            Text("XDM", style = MaterialTheme.typography.headlineLarge)
             OutlinedTextField(url, { url = it }, Modifier.fillMaxWidth(), label = { Text("Link file") }, singleLine = true)
             Button(
                 onClick = { engine.add(url.trim()); url = "" },
