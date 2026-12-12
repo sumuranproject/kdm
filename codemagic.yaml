@@ -1,0 +1,24 @@
+workflows:
+  kdm-debug:
+    name: KDM debug APK
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Fetch xdm-core
+        script: |
+          # build.gradle.kts membaca ../../xdm-core/src/main/java (sejajar dengan kdm-android)
+          if [ ! -d xdm-core/src/main/java ]; then
+            git clone https://github.com/subhra74/xdm.git /tmp/xdm-src
+            git -C /tmp/xdm-src checkout a1cc0e138936c7c36a8f7be868c7b4809b924681
+            cp -R /tmp/xdm-src/xdm-core ./xdm-core
+          fi
+          test -f xdm-core/src/main/java/xdm/core/CoreConfig.kt
+      - name: Build APK
+        script: |
+          cd kdm-android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          gradle wrapper --gradle-version 8.14.3
+          ./gradlew assembleDebug
+    artifacts:
+      - kdm-android/app/build/outputs/apk/debug/*.apk
